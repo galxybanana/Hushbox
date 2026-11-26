@@ -472,7 +472,7 @@ a.mini { text-decoration: none; display: inline-flex; align-items: center; }
         <li><code>api.searchTracks(query, service)</code> searches your library, or returns a link to a search on another service. See Search, open and play.</li>
         <li><code>api.playTrack(track)</code> plays a song that is in your library.</li>
         <li><code>api.openUrl(url)</code> asks you first, then opens an https link in a new tab.</li>
-        <li><code>api.fetch(url)</code> needs the network, which is blocked on this page.</li>
+        <li><code>api.fetch(url)</code> fetches from the web. It only works with sites that allow other websites to request them, and only while you are online.</li>
       </ul>
       <p>Call a picker first inside <code>run</code>, before any other waiting. Browsers only open file pickers right after a tap.</p>
       <h4>Example: name the album</h4>
@@ -1436,7 +1436,7 @@ a.mini { text-decoration: none; display: inline-flex; align-items: center; }
       row(b.name, b.description, false, [{ label: 'Run', go: true, fn: function () { runBuiltin(b); } }]);
     });
     extList.forEach(function (x) {
-      var desc = x.broken ? x.description : (x.description || 'Custom extension') + (x.needsNet ? ' — needs network access, which this page blocks' : '');
+      var desc = x.broken ? x.description : (x.description || 'Custom extension') + (x.needsNet ? ' — needs the internet' : '');
       var acts = [];
       if (!x.broken) acts.push({ label: 'Run', go: true, fn: function () { runExt(x); } });
       acts.push({ label: 'Code', fn: function () { openEditor(x.code, x.id); } });
@@ -1462,7 +1462,7 @@ a.mini { text-decoration: none; display: inline-flex; align-items: center; }
     if (at >= 0) extList[at] = x; else extList.push(x);
     editingId = x.id; saveExts(); renderSources();
     note.className = 'note';
-    note.textContent = 'Installed “' + x.name + '”.' + (x.needsNet ? ' It needs network access, which this page blocks.' : '');
+    note.textContent = 'Installed “' + x.name + '”.' + (x.needsNet ? ' It needs the internet, so it only works while you are online.' : '');
   });
 
   function stripFence(t) { return t.replace(/^\s*```[a-z]*\n?/i, '').replace(/\n?```\s*$/, ''); }
